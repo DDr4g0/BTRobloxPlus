@@ -8,6 +8,13 @@ BTRoblox++
 A fork of [BTRoblox](https://github.com/AntiBoomz/BTRoblox) by AntiBoomz, kept working on the new Roblox site and with a few extras on top. Made with AntiBoomz's OK. All the original features are still here; this fork only fixes what broke and adds some new stuff.
 
 
+What's new in 3.7.3
+-------------------
+
+* Server regions no longer flash "Loading" and then disappear on busy servers
+* Fixed a "disconnected port" error in the background script
+
+
 What's new in 3.7.2
 -------------------
 
@@ -30,7 +37,7 @@ Install
 
 BTRoblox++ isn't on the Chrome Web Store, so you load it yourself. It takes a minute:
 
-1. Download `BTRobloxPlusPlus-3.7.2.zip` from the [Releases](../../releases) page and unzip it somewhere you won't delete it.
+1. Download `BTRobloxPlusPlus-3.7.3.zip` from the [Releases](../../releases) page and unzip it somewhere you won't delete it.
 2. Open `chrome://extensions` (or `edge://extensions` in Edge).
 3. Turn on **Developer mode**.
 4. Click **Load unpacked** and pick the unzipped folder (the one with `manifest.json` in it).
