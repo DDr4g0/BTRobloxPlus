@@ -110,7 +110,7 @@ const SettingsModal = {
 			<div class=btr-settings>
 				<div class=btr-settings-header>
 					<img class=btr-settings-header-logo src="${chrome.runtime.getURL("res/icon_animated.png")}">
-					<div class=btr-settings-header-title>BTRoblox</div>
+					<div class=btr-settings-header-title>BTRoblox++</div>
 					<div style="flex: 1 1 auto"></div>
 					<div class="btr-settings-header-close btr-settings-toggle">✖</div>
 				</div>
