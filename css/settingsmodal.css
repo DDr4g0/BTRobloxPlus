@@ -262,6 +262,12 @@
 	text-align: right;
 }
 
+.btr-settings-header-logo {
+	width: 22px;
+	height: 22px;
+	margin-left: 6px;
+}
+
 .btr-settings-header-title {
 	display: inline-block;
 	margin-left: 6px;
