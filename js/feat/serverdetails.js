@@ -19,6 +19,7 @@ const serverRegions = {
 	Singapore: { city: "Singapore", country: { name: "Singapore", code: "SG" } },
 	Sydney: { city: "Sydney", country: { name: "Australia", code: "AU" }, region: { name: "New South Wales", code: "NSW" } },
 	Tokyo: { city: "Tokyo", country: { name: "Japan", code: "JP" }, region: { name: "Tokyo", code: "13" } },
+	Warsaw: { city: "Warsaw", country: { name: "Poland", code: "PL" }, region: { name: "Woj. Mazowieckie", code: "MZ" } },
 	
 	AWS_Boardman: { city: "Boardman", country: { name: "United States (AWS)", code: "US" }, region: { name: "Oregon", code: "OR" } },
 	AWS_Ashburn: { city: "Ashburn", country: { name: "United States (AWS)", code: "US" }, region: { name: "Virginia", code: "VA" } },
@@ -109,6 +110,7 @@ const serverRegions = {
 const serverRegionsByIp = {
 	// "128.116.0.0": serverRegions.SanJose,
 	"128.116.1.0": serverRegions.LosAngeles,
+	"128.116.4.0": serverRegions.Paris,
 	"128.116.5.0": serverRegions.Frankfurt,
 	"128.116.11.0": serverRegions.Ashburn,
 	"128.116.13.0": serverRegions.Paris,
@@ -142,6 +144,7 @@ const serverRegionsByIp = {
 	"128.116.95.0": serverRegions.Dallas,
 	"128.116.97.0": serverRegions.Singapore,
 	"128.116.99.0": serverRegions.Atlanta,
+	"128.116.101.0": serverRegions.Chicago,
 	"128.116.102.0": serverRegions.Ashburn,
 	"128.116.104.0": serverRegions.Mumbai,
 	"128.116.105.0": serverRegions.SanJose,
@@ -150,7 +153,9 @@ const serverRegionsByIp = {
 	"128.116.117.0": serverRegions.SanJose,
 	"128.116.119.0": serverRegions.London,
 	"128.116.120.0": serverRegions.Tokyo,
+	"128.116.122.0": serverRegions.Paris,
 	"128.116.123.0": serverRegions.Frankfurt,
+	"128.116.124.0": serverRegions.Warsaw,
 	"128.116.127.0": serverRegions.Miami,
 }
 
