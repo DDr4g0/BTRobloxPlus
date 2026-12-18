@@ -596,11 +596,12 @@ pageInit.gamedetails = () => {
 								return () => onRegionsChanged.delete(callback)
 							}, [placeId, jobId])
 							
-							// full servers never hand out join info, and the card already says it's full
+							// full servers never hand out join info, so only add the line once there's
+							// something to show; adding "Loading" first made it vanish again on full ones
 							const isFull = serverDetails?.status === 22
 							
-							if(isFull) {
-								// leave it out, the reason is still in the tooltip
+							if(!serverDetails || isFull) {
+								// nothing yet, the tooltip still says why
 							} else if(regionSetting === "combined") {
 								status.props.children += ` (${
 									!serverDetails ? "Loading" :
