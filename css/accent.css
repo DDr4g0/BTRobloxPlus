@@ -1,0 +1,75 @@
+html[btr-accent=purple] { --btr-accent: #8b5cf6; --btr-accent-dark: #24154a; }
+html[btr-accent=pink] { --btr-accent: #ec4899; --btr-accent-dark: #4a1430; }
+html[btr-accent=red] { --btr-accent: #e5383b; --btr-accent-dark: #4a1214; }
+html[btr-accent=orange] { --btr-accent: #f97316; --btr-accent-dark: #4a2208; }
+html[btr-accent=green] { --btr-accent: #22c55e; --btr-accent-dark: #0f3a20; }
+
+/* registered so the hue can be animated, stepped to keep style recalcs cheap */
+@property --btr-hue {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0;
+}
+
+@keyframes btr-hue-cycle {
+	to { --btr-hue: 360; }
+}
+
+@keyframes btr-rainbow-slide {
+	to { background-position: 200% 0; }
+}
+
+html[btr-accent=rainbow] {
+	--btr-accent: hsl(var(--btr-hue) 80% 55%);
+	--btr-accent-dark: hsl(var(--btr-hue) 55% 16%);
+	animation: btr-hue-cycle 12s steps(72) infinite;
+}
+
+/* roblox's own themes (.theme-classic etc.) set these again on body, so override both */
+html[btr-accent],
+html[btr-accent] body {
+	--dark-mode-system-emphasis: var(--btr-accent);
+	--light-mode-system-emphasis: var(--btr-accent);
+	--dark-mode-content-link: var(--btr-accent);
+	--light-mode-content-link: var(--btr-accent);
+	--color-system-emphasis: var(--btr-accent);
+	--color-action-emphasis-background: var(--btr-accent);
+	--color-content-link: var(--btr-accent);
+}
+
+html[btr-accent] #header {
+	background-color: var(--btr-accent-dark) !important;
+}
+
+html[btr-accent] .btn-primary-xs,
+html[btr-accent] .btn-primary-sm,
+html[btr-accent] .btn-primary-md,
+html[btr-accent] .btn-primary-lg,
+html[btr-accent] .btn-common-play-game-lg {
+	background-color: var(--btr-accent) !important;
+	border-color: var(--btr-accent) !important;
+}
+
+html[btr-accent] .btr-settings-header {
+	border-bottom: 2px solid var(--btr-accent);
+}
+
+html[btr-accent=rainbow] #header::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 2px;
+	background: linear-gradient(90deg, #ff3b3b, #ffb13b, #f6ff3b, #3bff6b, #3bd5ff, #6b3bff, #ff3bd5, #ff3b3b);
+	background-size: 200% 100%;
+	animation: btr-rainbow-slide 4s linear infinite;
+	pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html[btr-accent=rainbow],
+	html[btr-accent=rainbow] #header::after {
+		animation: none;
+	}
+}

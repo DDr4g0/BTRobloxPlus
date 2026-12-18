@@ -4,6 +4,7 @@ const DEFAULT_SETTINGS = {
 	_version: 2,
 	general: {
 		theme: { value: "default", validValues: ["default", "simblk", "sky", "red"] },
+		accentColor: { value: "default", validValues: ["default", "purple", "pink", "red", "orange", "green", "rainbow"] },
 		themeHotReload: { value: false, hidden: "devOnly" },
 
 		hideAds: { value: false },

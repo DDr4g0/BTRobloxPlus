@@ -335,6 +335,16 @@ const updatePageCSS = () => {
 		cssFiles.push(...cssFiles.map(path => `${theme}/${path}`))
 	}
 	
+	// accent.css has no themed copies, so it goes in after the theme files
+	const accent = SETTINGS.get("general.accentColor")
+	
+	if(accent !== "default") {
+		cssFiles.push("accent.css")
+		document.documentElement.setAttribute("btr-accent", accent)
+	} else {
+		document.documentElement.removeAttribute("btr-accent")
+	}
+	
 	insertCSS(...cssFiles.map(path => `css/${path}`))
 	removeCSS(...currentPageCSS.filter(path => !cssFiles.includes(path)).map(path => `css/${path}`))
 	
@@ -449,6 +459,7 @@ if(document.contentType === "text/html" && location.protocol !== "blob" && docum
 		//
 		
 		SETTINGS.onChange("general.theme", () => updatePageCSS())
+		SETTINGS.onChange("general.accentColor", () => updatePageCSS())
 	})
 	
 	SHARED_DATA.init()

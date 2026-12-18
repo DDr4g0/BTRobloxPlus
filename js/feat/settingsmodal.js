@@ -143,6 +143,23 @@ const SettingsModal = {
 							<span class=btr-setting-reset-button path=general.robuxToUSDRate></span>
 						</div>
 					</group>
+					<group label=Theme path=general>
+						<select label="Theme:" path=theme>
+							<option value=default>Default</option>
+							<option value=simblk>Simple Black</option>
+							<option value=sky>Sky</option>
+							<option value=red>Red</option>
+						</select>
+						<select label="Accent Color:" path=accentColor>
+							<option value=default>Roblox Blue</option>
+							<option value=purple>Purple</option>
+							<option value=pink>Pink</option>
+							<option value=red>Red</option>
+							<option value=orange>Orange</option>
+							<option value=green>Green</option>
+							<option value=rainbow>Rainbow</option>
+						</select>
+					</group>
 					<group label=Navigation path=navigation toggleable>
 						<checkbox label="Keep Sidebar Open" path=noHamburger require=false></checkbox>
 						<button btr-tab=navigation class=btn-control-xs>Modify Buttons</button>
