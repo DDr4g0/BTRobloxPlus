@@ -174,9 +174,41 @@ const backgroundScript = {
 
 const injectScript = {
 	messageListeners: {},
-	
+	nodeRefCounter: 0,
+
 	call(name, fn, ...args) {
+		if(IS_FIREFOX) {
+			this.send("call", name, args)
+			return
+		}
+
+		// chrome drops event detail that holds DOM nodes, so tag them and
+		// let inject.js find them again while the event is being dispatched
+		const parked = []
+		const tagged = []
+
+		args = args.map(arg => {
+			if(!(arg instanceof Element)) { return arg }
+
+			let root = arg
+			while(root.parentNode) { root = root.parentNode }
+
+			if(root !== document && root instanceof Element && !parked.includes(root)) {
+				document.documentElement.append(root)
+				parked.push(root)
+			}
+
+			const ref = `${this.nodeRefCounter++}`
+			arg.setAttribute("data-btr-ref", ref)
+			tagged.push(arg)
+
+			return { btrNodeRef: ref }
+		})
+
 		this.send("call", name, args)
+
+		for(const node of tagged) { node.removeAttribute("data-btr-ref") }
+		for(const node of parked) { node.remove() }
 	},
 
 	send(action, ...args) {

@@ -3479,6 +3479,7 @@ document.addEventListener("btroblox/init", ev => {
 	}
 	
 	contentScript.listen("call", (name, args) => {
+		args = args.map(arg => arg?.btrNodeRef ? document.querySelector(`[data-btr-ref="${arg.btrNodeRef}"]`) : arg)
 		injectedFunctions[name](...args)
 	})
 	
