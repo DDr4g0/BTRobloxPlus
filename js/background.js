@@ -32,8 +32,11 @@ const contentScript = {
 
 		let final = false
 
+		// the tab may have closed or navigated while an async listener was busy
+		const isConnected = () => this.ports.includes(port)
+
 		const respond = (response, hasMore) => {
-			if(!final && "id" in msg) {
+			if(!final && "id" in msg && isConnected()) {
 				final = !(hasMore === true)
 
 				port.postMessage({
@@ -45,7 +48,7 @@ const contentScript = {
 		}
 
 		respond.cancel = () => {
-			if(!final && "id" in msg) {
+			if(!final && "id" in msg && isConnected()) {
 				final = true
 				port.postMessage({ id: msg.id, final, cancel: true })
 			}
