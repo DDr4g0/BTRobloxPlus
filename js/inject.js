@@ -3220,12 +3220,27 @@ document.addEventListener("btroblox/init", ev => {
 				return assets
 			}
 			
+			const getAdvancedAccessoryLimit = (target, thisArg, args) => {
+				if(accessoryAssetTypeIds.includes(+args[0]) || layeredAssetTypeIds.includes(+args[0])) {
+					return
+				}
+				
+				return target.apply(thisArg, args)
+			}
+			
+			const moduleHooks = { addAssetToAvatar, getAdvancedAccessoryLimit }
+			
 			hijackFunction(Object, "defineProperty", (target, thisArg, args) => {
 				try {
 					const [obj, key, prop] = args
 					
-					if(key === "addAssetToAvatar" && obj?.__esModule && typeof prop?.get === "function") {
-						args[2] = { enumerable: true, value: new Proxy(prop.get(obj, key, obj), { apply: addAssetToAvatar }) }
+					if(Object.hasOwn(moduleHooks, key) && obj?.__esModule) {
+						// webpack exports with getters, turbopack (new avatar editor) with plain values
+						const fn = typeof prop?.get === "function" ? prop.get(obj, key, obj) : prop?.value
+						
+						if(typeof fn === "function") {
+							args[2] = { enumerable: true, value: new Proxy(fn, { apply: moduleHooks[key] }) }
+						}
 					}
 				} catch {}
 				
@@ -3234,13 +3249,7 @@ document.addEventListener("btroblox/init", ev => {
 			
 			onSet(window, "Roblox", Roblox => {
 				onSet(Roblox, "AvatarAccoutrementService", AvatarAccoutrementService => {
-					hijackFunction(AvatarAccoutrementService, "getAdvancedAccessoryLimit", (target, thisArg, args) => {
-						if(accessoryAssetTypeIds.includes(+args[0]) || layeredAssetTypeIds.includes(+args[0])) {
-							return
-						}
-						
-						return target.apply(thisArg, args)
-					})
+					hijackFunction(AvatarAccoutrementService, "getAdvancedAccessoryLimit", getAdvancedAccessoryLimit)
 					
 					hijackFunction(AvatarAccoutrementService, "addAssetToAvatar", addAssetToAvatar)
 				})
