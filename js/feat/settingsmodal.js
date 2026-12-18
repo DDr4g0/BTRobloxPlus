@@ -180,6 +180,14 @@ const SettingsModal = {
 						<checkbox label="Highlight Owned Badges" path=showBadgeOwned></checkbox>
 						<checkbox label="Compact Badge Stats" path=compactBadgeStats></checkbox>
 						<checkbox label="Paged Server List" path=addServerPager></checkbox>
+						<checkbox label="Quick Server Picker" path=serverPicker></checkbox>
+						<select label="Server Info:" path=showServerRegion>
+							<option value=none>None</option>
+							<option value=ping>Ping</option>
+							<option value=region>Region</option>
+							<option value=both>Ping and Region</option>
+							<option value=combined>Ping (Country)</option>
+						</select>
 					</group>
 					<group label="Item Details" path=itemdetails toggleable>
 						<checkbox label="Item Previewer" path=itemPreviewer></checkbox>

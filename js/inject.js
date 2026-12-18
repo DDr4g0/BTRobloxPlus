@@ -2735,7 +2735,7 @@ document.addEventListener("btroblox/init", ev => {
 				
 				const submit = pressedEnter => {
 					const num = parseInt(inputRef.current.value, 10)
-		
+	
 					if(Number.isSafeInteger(num) && (pressedEnter || btrPager.targetPage !== num)) {
 						btrPager.targetPage = Math.max(1, num)
 						refreshGameInstances({ btrRefresh: true })
@@ -2865,6 +2865,75 @@ document.addEventListener("btroblox/init", ev => {
 				)
 			}
 			
+			const findServer = async (placeId, mode) => {
+				const sortOrder = mode === "smallest" ? "Asc" : "Desc"
+				let cursor = ""
+				let best
+				
+				// best ping looks through a few pages, smallest only needs the first one
+				for(let page = 0; page < (mode === "smallest" ? 1 : 3); page++) {
+					const url = `https://games.roblox.com/v1/games/${placeId}/servers/Public?sortOrder=${sortOrder}&excludeFullGames=true&limit=100&cursor=${cursor}`
+					const res = await fetch(url, { credentials: "include" })
+					const json = res.ok ? await res.json() : null
+					
+					if(!json) { break }
+					
+					for(const server of json.data) {
+						if(server.playing >= server.maxPlayers) { continue }
+						
+						if(mode === "smallest") {
+							return server
+						}
+						
+						if(typeof server.ping === "number" && (!best || server.ping < best.ping)) {
+							best = server
+						}
+					}
+					
+					cursor = json.nextPageCursor
+					if(!cursor) { break }
+				}
+				
+				return best
+			}
+			
+			const btrServerPickerConstructor = () => {
+				const [status, setStatus] = React.useState(null)
+				const searching = status === "searching"
+				
+				const pick = async mode => {
+					if(searching) { return }
+					setStatus("searching")
+					
+					const placeId = Number.parseInt(location.pathname.match(/\/games\/(\d+)/)?.[1], 10)
+					const server = await findServer(placeId, mode).catch(() => null)
+					
+					if(!server) {
+						setStatus("none")
+						return
+					}
+					
+					setStatus(null)
+					Roblox.GameLauncher.joinGameInstance(placeId, server.id)
+				}
+				
+				return React.createElement(
+					"div", { className: "btr-server-picker" },
+					React.createElement(
+						"button", { className: "btn-control-xs", disabled: searching, onClick: () => pick("ping") },
+						"Join Best Ping"
+					),
+					React.createElement(
+						"button", { className: "btn-control-xs", disabled: searching, onClick: () => pick("smallest") },
+						"Join Smallest Server"
+					),
+					status && React.createElement(
+						"span", { className: "text-secondary" },
+						searching ? "Looking for a server..." : "No open servers found"
+					)
+				)
+			}
+			
 			const globalServerRegions = {}
 			const onRegionsChanged = new Set()
 			
@@ -2878,6 +2947,7 @@ document.addEventListener("btroblox/init", ev => {
 			
 			const regionSetting = settings.gamedetails.showServerRegion
 			const addServerPager = settings.gamedetails.addServerPager
+			const serverPicker = settings.gamedetails.serverPicker
 			
 			reactHook.hijackConstructor(
 				props => props.getGameServers,
@@ -2907,6 +2977,11 @@ document.addEventListener("btroblox/init", ev => {
 					try {
 						const list = reactHook.queryElement(result, x => x.props.id?.includes("running-games"))
 						
+						if(serverPicker && props.type === "public") {
+							const header = list.props.children.findIndex(x => x?.props?.className?.includes("container-header"))
+							list.props.children.splice(header + 1, 0, React.createElement(btrServerPickerConstructor))
+						}
+						
 						if(props.btrPagerEnabled) {
 							list.props.children.push(
 								React.createElement(btrPagerConstructor, {
@@ -2921,7 +2996,9 @@ document.addEventListener("btroblox/init", ev => {
 						if(servers) {
 							for(const server of [servers].flat()) {
 								if(server?.props) {
-									server.props.ping = props?.gameInstances?.find(x => x.id === server.props.id)?.ping
+									const instance = props?.gameInstances?.find(x => x.id === server.props.id)
+									server.props.ping = instance?.ping
+									server.props.fps = instance?.fps
 								}
 							}
 						}
@@ -2955,7 +3032,7 @@ document.addEventListener("btroblox/init", ev => {
 							let serverDetails
 							
 							if(regionSetting !== "region") {
-								status.props.children += `\nPing: ${props.ping ?? -1}ms`
+								status.props.children += `\nPing: ${props.ping ?? -1}ms${props.fps ? `, ${Math.round(props.fps)} FPS` : ""}`
 							}
 							
 							if(regionSetting !== "ping") {
@@ -2977,23 +3054,28 @@ document.addEventListener("btroblox/init", ev => {
 									return () => onRegionsChanged.delete(callback)
 								}, [placeId, jobId])
 								
-								if(regionSetting === "combined") {
+								// full servers never hand out join info, and the card already says it's full
+								const isFull = serverDetails?.status === 22
+								
+								if(isFull) {
+									// leave it out, the reason is still in the tooltip
+								} else if(regionSetting === "combined") {
 									status.props.children += ` (${
-									!serverDetails ? "Loading" :
-									!serverDetails.location ? serverDetails.statusText :
-									serverDetails.location.country.code
-								})`
+										!serverDetails ? "Loading" :
+										!serverDetails.location ? serverDetails.statusText :
+										serverDetails.location.country.code
+									})`
 								} else {
 									status.props.children += `\nRegion: ${
 										!serverDetails ? "Loading" :
 										!serverDetails.location ? serverDetails.statusText :
 										`${serverDetails.location.city}, ${
-										serverDetails.location.country.name === "United States" ?
-											serverDetails.location.region.code
-										:
-											serverDetails.location.country.code
+											serverDetails.location.country.name === "United States" ?
+												serverDetails.location.region.code
+											:
+												serverDetails.location.country.code
+										}`
 									}`
-								}`
 								}
 								
 								status.props.title = 

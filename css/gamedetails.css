@@ -295,3 +295,10 @@ html body .btr-universe-box {
 .btr-gamedetails #my-recommended-games .hlist {
 	text-align: center;
 }
+
+.btr-server-picker {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 6px 0 10px;
+}

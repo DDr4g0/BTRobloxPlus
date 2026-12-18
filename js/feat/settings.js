@@ -73,7 +73,8 @@ const DEFAULT_SETTINGS = {
 		enabled: { value: true },
 		showBadgeOwned: { value: true },
 		addServerPager: { value: true },
-		showServerRegion: { value: "none", validValues: ["none", "ping", "region", "both", "combined"] },
+		serverPicker: { value: true },
+		showServerRegion: { value: "both", validValues: ["none", "ping", "region", "both", "combined"] },
 		compactBadgeStats: { value: true }
 	},
 	groups: {
