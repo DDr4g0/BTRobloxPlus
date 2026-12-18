@@ -3037,7 +3037,7 @@ document.addEventListener("btroblox/init", ev => {
 				}
 			})
 			
-			reactHook.inject(">.profile-tab-content", tab => {
+			reactHook.inject(">.profile-tab-content, >.profile-content", tab => {
 				for(const child of tab[0].props.children) {
 					switch(child.key) {
 					case "About":
